@@ -1,0 +1,138 @@
+/* Global modern glass style for MELU */
+
+/* base */
+body {
+    margin: 0;
+    padding: 0;
+    /* soft pink background requested by user */
+    background: #F8C8DC;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* make navbars glassy */
+.navbar {
+    background: rgba(255, 255, 255, 0.15) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37) !important;
+}
+.navbar .navbar-brand,
+.navbar .nav-link {
+    color: #fff !important;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+/* sections and cards */
+.form-container,
+.book-header,
+.chapter-header,
+.features-section,
+.others-books-section,
+.chapters-sidebar,
+.chapter-content,
+.book-card,
+.welcome-section,
+.search-section,
+.page-header,
+.empty-state {
+    background: rgba(255, 255, 255, 0.12) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.2) !important;
+    box-shadow: 0 4px 24px 0 rgba(0,0,0,0.2);
+}
+
+/* buttons */
+.btn,
+.btn-action,
+.btn-primary-custom,
+.btn-secondary-custom,
+.btn-create,
+.btn-submit,
+.btn-cancel,
+.btn-sm-primary,
+.btn-sm-secondary,
+.btn-cta,
+.explore-btn {
+    background: rgba(255,105,180,0.25) !important;
+    color: #fff !important;
+    border: 1px solid rgba(255,105,180,0.4) !important;
+    backdrop-filter: blur(6px);
+    transition: all 0.3s ease-in-out;
+}
+.btn:hover,
+.btn-action:hover,
+.btn-primary-custom:hover,
+.btn-secondary-custom:hover,
+.btn-create:hover,
+.btn-submit:hover,
+.btn-cancel:hover,
+.btn-sm-primary:hover,
+.btn-sm-secondary:hover,
+.btn-cta:hover,
+.explore-btn:hover {
+    background: rgba(255,105,180,0.45) !important;
+    transform: translateY(-1px) scale(1.02);
+}
+
+/* inputs */
+input,
+textarea,
+select {
+    background: rgba(255,255,255,0.2);
+    color: #333;
+}
+
+/* links in content */
+a {
+    color: #ffebee;
+}
+a:hover { color: #fff; }
+
+/* cards & grid tweaks */
+.books-grid,
+.my-books .books-grid {
+    gap: 30px;
+}
+.book-cover {
+    background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%) !important;
+}
+
+/* special glass elements for tech feel */
+.glass-panel {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+/* overrides for mobile readability */
+@media (max-width: 768px) {
+    .navbar { padding: 10px 0; }
+    .section-title { font-size: 2rem; }
+}
+
+/* bubble animation */
+.bubble-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0; /* sit above the page background */
+}
+.bubble {
+    position: absolute;
+    bottom: -100px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
+    animation: rise 10s linear forwards;
+}
+@keyframes rise {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-110vh); opacity: 0; }
+}

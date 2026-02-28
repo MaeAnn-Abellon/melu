@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ book.title }} - MELU</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <style>
+       
+        .navbar {
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .navbar-brand {
+            font-weight: bold;
+            color: white !important;
+        }
+        .nav-link {
+            color: rgba(255, 255, 255, 0.8) !important;
+            margin-left: 20px;
+        }
+        .nav-link:hover {
+            color: white !important;
+        }
+        .container {
+            margin-top: 40px;
+            margin-bottom: 40px;
+        }
+        .book-header {
+            background: rgba(255,255,255,0.12);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        .book-cover {
+            width: 200px;
+            height: 300px;
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            margin-right: 30px;
+        }
+        .book-info h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        .book-info .author {
+            color: #ff69b4;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+        .book-info .status {
+            display: inline-block;
+            background: #ff69b4;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        .book-info .description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        .book-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        .stat {
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 1.5rem;
+            color: #ff69b4;
+            font-weight: bold;
+        }
+        .stat-label {
+            color: #999;
+            font-size: 0.9rem;
+        }
+        .chapters-section {
+            background: rgba(255,255,255,0.06);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .chapters-section h2 {
+            color: #333;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+        .chapter-item {
+            background: #f8f9fa;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #ff69b4;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .chapter-item:hover {
+            background: rgba(255,255,255,0.18);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .chapter-item h5 {
+            margin: 0;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .chapter-item p {
+            margin: 0;
+            color: #999;
+            font-size: 0.9rem;
+        }
+        .chapter-item a {
+            color: #ff69b4;
+            text-decoration: none;
+        }
+        .chapter-item a:hover {
+            text-decoration: underline;
+        }
+        .no-chapters {
+            text-align: center;
+            color: #999;
+            padding: 30px;
+        }
+        .btn-edit {
+            background-color: #ff69b4;
+            border-color: #ff69b4;
+            color: white;
+            font-weight: bold;
+        }
+        .btn-edit:hover {
+            background-color: #ff1493;
+            border-color: #ff1493;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="bubble-container" id="bubble-container"></div>
+    <script>
+    (function(){
+        const container=document.getElementById('bubble-container');
+        function createBubble(){
+            const bubble=document.createElement('div');
+            bubble.className='bubble';
+            const size=Math.random()*60+20;
+            bubble.style.width=size+'px';
+            bubble.style.height=size+'px';
+            bubble.style.left=Math.random()*100+'%';
+            container.appendChild(bubble);
+            setTimeout(()=>{bubble.remove();},10000);
+        }
+        setInterval(createBubble,400);
+    })();
+    </script>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{% url 'home' %}">MELU</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'discover_books' %}"><i class="bi bi-book"></i> Browse Books</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'my_books' %}"><i class="bi bi-bookmark"></i> My Books</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'logout' %}"><i class="bi bi-box-arrow-right"></i> Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Book Header -->
+        <div class="book-header">
+            <div style="display: flex;">
+                <div class="book-cover">
+                    {% if book.cover_image %}
+                        <img src="{{ book.cover_image.url }}" alt="{{ book.title }}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
+                    {% else %}
+                        <i class="bi bi-book"></i>
+                    {% endif %}
+                </div>
+                <div class="book-info">
+                    <h1>{{ book.title }}</h1>
+                    <div class="author">By <a href="{% url 'profile' book.author.username %}" style="color: inherit; text-decoration: none;"><strong>{{ book.author.username }}</strong></a></div>
+                    <div style="margin-bottom: 15px;">
+                        <span class="status">{{ book.get_status_display }}</span>
+                        <span class="status" style="background: #a555ff; margin-left: 10px;"><i class="bi bi-tag"></i> {{ book.get_category_display }}</span>
+                    </div>
+                    
+                    <p class="description">{{ book.description }}</p>
+
+                    <div class="book-stats">
+                        <div class="stat">
+                            <div class="stat-number">{{ chapters.count }}</div>
+                            <div class="stat-label">Chapters</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">{{ book.views }}</div>
+                            <div class="stat-label">Views</div>
+                        </div>
+                    </div>
+
+                    {% if request.user == book.author %}
+                        <div style="margin-top: 20px;">
+                            <a href="{% url 'edit_book' book.slug %}" class="btn btn-edit">
+                                <i class="bi bi-pencil-square"></i> Edit Book
+                            </a>
+                            <a href="{% url 'download_book_pdf' book.slug %}" class="btn btn-edit ms-2">
+                                <i class="bi bi-file-earmark-pdf"></i> Download PDF
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Chapters Section -->
+        <div class="chapters-section">
+            <h2><i class="bi bi-book-half"></i> Chapters</h2>
+
+            {% if chapters %}
+                {% for chapter in chapters %}
+                    <a href="{% url 'read_chapter' book.slug chapter.id %}" class="chapter-item" style="text-decoration: none; color: inherit;">
+                        <h5>Chapter {{ chapter.chapter_number }}: {{ chapter.title }}</h5>
+                        <p>Published on {{ chapter.created_at|date:"M d, Y" }}</p>
+                    </a>
+                {% endfor %}
+            {% else %}
+                <div class="no-chapters">
+                    <i class="bi bi-book" style="font-size: 3rem; color: #ddd;"></i>
+                    <p>No chapters available yet.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
